@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Cartas</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, Arial, sans-serif;
+      background: #0e0e0e;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 380px;
+      height: 85vh;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .header {
+      padding: 14px;
+      font-size: 1.2em;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .image {
+      flex: 1;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .text {
+      padding: 20px;
+      font-size: 1.2em;
+      min-height: 120px;
+    }
+
+    button {
+      margin: 15px;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="header" id="category">REGLAS</div>
+  <div class="image" id="image"></div>
+  <div class="text" id="text">
+    Todo lo que diga la carta se acepta. No se discute.
+  </div>
+  <button onclick="nextCard()">Sacar carta</button>
+</div>
+
+<script>
+const categories = [
+  { name: "VERDAD", color: "#6a5acd", image: "verdad.jpg", cards: ["Verdad 1","Verdad 2"] },
+  { name: "BEBER", color: "#4da6ff", image: "beber.jpg", cards: ["Beber 1","Beber 2"] },
+  { name: "RETO", color: "#ff4500", image: "reto.jpg", cards: ["Reto 1","Reto 2"] },
+  { name: "YO NUNCA HE", color: "#777777", image: "yonuncahe.jpg", cards: ["Yo nunca he 1","Yo nunca he 2"] },
+  { name: "EVENTO", color: "#7b2cbf", image: "evento.jpg", cards: ["Evento 1","Evento 2"] },
+  { name: "NO LO DIGAS", color: "#0b3c5d", image: "nolodigas.jpg", cards: ["No lo digas 1","No lo digas 2"] },
+  { name: "HOT", color: "#e1065b", image: "hot.jpg", cards: ["Hot 1","Hot 2"] },
+  { name: "REGLAS", color: "#ff69b4", image: "reglas.jpg", cards: ["No se habla.","Todo se acepta.","Se juega por turnos."] }
+];
+
+function nextCard() {
+  const category = categories[Math.floor(Math.random() * categories.length)];
+  const text = category.cards[Math.floor(Math.random() * category.cards.length)];
+
+  document.getElementById("category").innerText = category.name;
+  document.getElementById("text").innerText = text;
+  document.getElementById("image").style.backgroundImage = `url('${category.image}')`;
+
+  const card = document.getElementById("card");
+  const header = document.getElementById("category");
+
+  card.style.background = category.color;
+  header.style.background = category.color;
+}
+
+nextCard();
+</script>
+
+</body>
+</html>
