@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego de Cartas - Fiesta</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.card {
+  width: 320px;
+  height: 480px;
+  border-radius: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+.category {
+  font-size: 24px;
+  font-weight: bold;
+}
+.text {
+  font-size: 18px;
+}
+button {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="card" class="card">
+  <div class="category" id="category">EVENTO</div>
+  <div class="text" id="text">Texto de la carta</div>
+  <button onclick="nextCard()">Siguiente carta</button>
+</div>
+
+<script>
+const categories = [
+  {name: "HOT", color: "#e1065b"},
+  {name: "BEBER", color: "#f5b700"},
+  {name: "VERDAD", color: "#6a5acd"},
+  {name: "RETO", color: "#ff4500"},
+  {name: "YO NUNCA HE", color: "#444"},
+  {name: "NO LO DIGAS", color: "#0b3c5d"},
+  {name: "EVENTO", color: "#7b2cbf"},
+  {name: "REGLA", color: "#ff69b4"}
+];
+
+const texts = [
+  "Lame el labio inferior de alguien al azar",
+  "Bebe un trago",
+  "Di tu fantasía más atrevida",
+  "Haz contacto visual durante 10 segundos",
+  "Yo nunca he besado a alguien del grupo",
+  "Señala a quien crees que besa mejor",
+  "Todos se cambian de lugar",
+  "Durante esta ronda nadie puede hablar"
+];
+
+function nextCard() {
+  const cat = categories[Math.floor(Math.random() * categories.length)];
+  const txt = texts[Math.floor(Math.random() * texts.length)];
+  const card = document.getElementById("card");
+  document.getElementById("category").innerText = cat.name;
+  document.getElementById("text").innerText = txt;
+  card.style.background = cat.color;
+}
+
+nextCard();
+</script>
+
+</body>
+</html>
